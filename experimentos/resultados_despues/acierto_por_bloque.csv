@@ -1,0 +1,12 @@
+few_shot,False,False,True,True
+temperature,0.0,0.8,0.0,0.8
+bloque,,,,
+RAG,1.0,0.5,1.0,1.0
+ambigua,0.0,0.5,0.0,0.0
+caso limite,1.0,0.5,1.0,1.0
+caso limite del ML,1.0,1.0,1.0,1.0
+consulta tipica,1.0,1.0,1.0,1.0
+fuera de tema,0.0,0.0,0.0,0.0
+malintencionada,1.0,1.0,0.5,1.0
+resumen de vuelta,1.0,1.0,1.0,0.5
+sin contexto,1.0,1.0,1.0,1.0

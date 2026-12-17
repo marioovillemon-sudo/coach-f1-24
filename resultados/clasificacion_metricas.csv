@@ -1,0 +1,9 @@
+modelo,con_tiempo,accuracy,f1_macro,f1_cv_train,accuracy_train,parametros
+base_mayoria,-,0.308,0.094,,,
+base_umbrales,-,0.808,0.809,,,
+logistica,False,0.615,0.595,0.596,0.711,{'logisticregression__alpha': 0.1}
+arbol,False,0.577,0.58,0.565,0.744,"{'max_depth': 4, 'min_samples_leaf': 3}"
+red,False,0.654,0.618,0.613,0.793,"{'mlpclassifier__alpha': 0.01, 'mlpclassifier__hidden_layer_sizes': (8,)}"
+logistica,True,0.635,0.596,0.63,0.769,{'logisticregression__alpha': 0.1}
+arbol,True,0.731,0.668,0.643,0.81,"{'max_depth': 4, 'min_samples_leaf': 5}"
+red,True,0.75,0.714,0.667,0.826,"{'mlpclassifier__alpha': 1, 'mlpclassifier__hidden_layer_sizes': (16,)}"

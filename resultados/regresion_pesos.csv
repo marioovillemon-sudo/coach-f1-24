@@ -1,0 +1,7 @@
+variable,peso_escalado,segundos_por_unidad
+d_frenada,-0.14652,-0.00979
+d_entrada,-0.11431,-0.00657
+d_minima,-0.19033,-0.01537
+d_punto_minima,0.00734,0.00025
+d_gas,0.12214,0.00439
+frena,0.01151,0.04149

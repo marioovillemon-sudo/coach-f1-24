@@ -1,0 +1,6 @@
+modelo,mse_test,r2_test,mae_test,mse_cv_train,mse_train,r2_train,parametros
+base_media,0.1451,-0.0007,0.237,,,,
+lineal,0.0952,0.3438,0.1924,0.0818,0.0574,0.7024,{}
+polinomica_2,0.0818,0.4361,0.1494,0.5552,0.0165,0.9145,{}
+arbol,0.1558,-0.0745,0.1941,0.115,0.0418,0.7834,"{'max_depth': 5, 'min_samples_leaf': 3}"
+red,0.0917,0.3676,0.1859,0.0846,0.0314,0.8373,"{'mlpregressor__alpha': 1, 'mlpregressor__hidden_layer_sizes': (16,)}"

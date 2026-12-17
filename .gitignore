@@ -1,0 +1,28 @@
+# Caches de Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Base del RAG: se regenera con python rag.py
+qdrant_db/
+
+# Pruebas cortas de la bateria (experimentos.py --preguntas N)
+experimentos/resultados_prueba/
+
+# Grabaciones de prueba con el simulador (ver README)
+prueba/
+
+# Configuracion local y claves
+.claude/settings.local.json
+.env
+
+# Windows y editores
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# La telemetria cruda (sesiones/ y datos_prueba/) SI se sube: el fichero mas
+# grande son unos 19 MB. GitHub avisa a partir de 50 MB y rechaza mas de 100 MB:
+# mirar el tamano de las sesiones nuevas antes de hacer git add

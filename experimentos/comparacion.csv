@@ -1,0 +1,6 @@
+few_shot,temperature,respuestas,inventa_antes,inventa_despues,acierto_antes,acierto_despues,segundos_antes,segundos_despues
+False,0.0,22,0.273,0.182,0.636,0.818,3.549,3.94
+False,0.8,22,0.273,0.091,0.727,0.773,3.669,4.029
+True,0.0,22,0.091,0.0,0.727,0.727,2.476,2.544
+True,0.8,22,0.182,0.045,0.727,0.773,2.529,3.121
+todas,,88,0.205,0.08,0.705,0.773,3.055,3.409

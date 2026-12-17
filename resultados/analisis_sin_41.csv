@@ -1,0 +1,6 @@
+entrenado,accuracy_resto,f1_macro_resto,accuracy_ciegas,f1_macro_ciegas
+con todo,0.744,0.697,0.75,0.713
+sin las 40,0.707,0.646,0.625,0.601
+sin 40 al azar (media de 10),0.715,0.646,0.678,0.628
+sin 40 al azar (peor de 10),0.692,0.621,0.625,0.567
+sin 40 al azar (mejor de 10),0.759,0.72,0.725,0.685

@@ -1,0 +1,5 @@
+few_shot,temperature,salidas,json_valido,sin_problemas,acierto,llamadas_media,segundos_media,cambio_entre_seeds
+False,0.0,22,1.0,0.818,0.818,1.182,3.94,0.01
+False,0.8,22,1.0,0.909,0.773,1.182,4.029,0.494
+True,0.0,22,1.0,1.0,0.727,1.273,2.544,0.0
+True,0.8,22,1.0,0.955,0.773,1.273,3.121,0.395

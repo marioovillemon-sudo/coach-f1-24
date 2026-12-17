@@ -1,0 +1,39 @@
+[
+  {
+    "pregunta": "Resume la vuelta 900",
+    "herramientas": [
+      {"nombre": "historial", "argumentos": {"vuelta": 900},
+       "resultado": {"vuelta": 900, "perdido_por_curva": {"TX": 0.91, "TY": 0.02}, "curvas_donde_mas_pierde": ["TX", "TY"]}},
+      {"nombre": "predecir_error", "argumentos": {"vuelta": 900, "curva": "TX"},
+       "resultado": {"vuelta": 900, "curva": "TX", "error": "gas_tarde", "tiempo_perdido": 0.91, "diferencias": {"frenada_m": 0.5, "entrada_kmh": 0.0, "minima_kmh": -1.0, "gas_m": 44.0}}},
+      {"nombre": "buscar", "argumentos": {"pregunta": "como dar gas antes a la salida de una curva"},
+       "resultado": [{"texto": "(texto de ejemplo) Abre el volante a la vez que das gas.", "fuente": "ejemplo.md", "seccion": "Gas", "puntuacion": 0.7}]}
+    ],
+    "respuesta": {
+      "resumen": "En la vuelta 900 casi todo el tiempo se va en TX: das gas a fondo 44 m mas tarde que en tu mejor paso.",
+      "curvas_peores": [{"curva": "TX", "error": "gas_tarde", "tiempo_perdido": 0.91}],
+      "consejos": ["En TX, abre el volante a la vez que das gas para llegar antes a fondo."]
+    }
+  },
+  {
+    "pregunta": "Que es el punto de cuerda?",
+    "herramientas": [
+      {"nombre": "buscar", "argumentos": {"pregunta": "punto de cuerda en una curva"},
+       "resultado": [{"texto": "(texto de ejemplo) El punto de cuerda es donde el coche pasa mas cerca del interior.", "fuente": "ejemplo.md", "seccion": "Trazada", "puntuacion": 0.8}]}
+    ],
+    "respuesta": {
+      "resumen": "Es el punto de la curva donde el coche pasa mas cerca del interior.",
+      "curvas_peores": [],
+      "consejos": ["Elige una referencia visual en el interior y apunta siempre a ella."]
+    }
+  },
+  {
+    "pregunta": "Que hice mal en esa curva?",
+    "herramientas": [],
+    "respuesta": {
+      "resumen": "Me falta saber que vuelta y que curva quieres mirar. Dimelas y lo analizo.",
+      "curvas_peores": [],
+      "consejos": []
+    }
+  }
+]

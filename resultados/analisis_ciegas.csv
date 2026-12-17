@@ -1,0 +1,5 @@
+grupo,quien,curvas,accuracy,f1_macro
+a ciegas,modelo,40,0.75,0.713
+a ciegas,umbrales,40,0.475,0.496
+viendo la propuesta,modelo,133,0.707,0.668
+viendo la propuesta,umbrales,133,0.88,0.891
