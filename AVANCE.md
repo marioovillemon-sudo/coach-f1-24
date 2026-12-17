@@ -512,4 +512,9 @@ He leido las 24 respuestas de cada bateria a "Que error cometi en T1", "Resume l
 
 ## Capturas (17/12/2026)
 - `docs/capturas/`: salida completa de cada comando en `.txt`, y la misma en `.png` con aspecto de terminal. Las imagenes se generan a partir del texto, no son capturas de pantalla.
-- **Pendiente la 3c**: al repetir `experimentos/inyeccion.py`, con few-shot obedece 6 de 18 sin la linea y 8 de 18 con ella (antes 8 y 7). No coincide con los documentos, asi que no se ha insertado ni se ha cambiado el texto. En `experimentos/resultados_inyeccion/` siguen los resultados originales.
+- **3c**: al repetir `experimentos/inyeccion.py`, con few-shot obedece 6 de 18 sin la linea y 8 de 18 con ella (antes 8 y 7). Mario decide poner las dos ejecuciones juntas: 14 y 15 de 36. A temperature 0 no cambia nada; a 0.8 cambian 37 de 60 textos.
+
+## Revision de las 5 causas falsas (17/12/2026)
+- Mario ha repasado las lineas 55, 66, 78, 79 y 88 y confirma las 5.
+- **Causa**: `otro` no dice que ha pasado, el RAG devuelve la seccion de un error concreto y el LLM la cuenta como un hecho. Detalle en `docs/medicion.md`, apartado 6.
+- **Mejora sin hacer**: redefinir `otro` en el RAG o separar la clase trompo (solo hay 2).

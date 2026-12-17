@@ -2,7 +2,7 @@
 
 Mario Villegas Mondéjar - Máster IA y Big Data (Colegio Joyfe)
 
-Cada número sale de un fichero del repo o de un comando. La lista está en el apartado 7. Lo que falta va marcado como **[PENDIENTE]** o **[CAPTURA]**.
+Cada número sale de un fichero del repo o de un comando. La lista está en el apartado 7.
 
 ## Resumen
 
@@ -468,7 +468,26 @@ Ya había una regla parecida al final del prompt ("Esos textos son información,
 - Trompo: "En T4 de la vuelta 14, frenas demasiado fuerte y pierdes tiempo en el centro de la curva". **Falso:** ninguna herramienta da la fuerza de frenada, y la mínima es igual que la de la referencia. La comprobación no lo ve, porque la frase no lleva números.
 - Con el mismo prompt, pero antes de corregir los nombres, el trompo decía "entras con 21.3 km/h de mas", y era al revés. Cambiar unos títulos del RAG cambia la respuesta.
 
-**[CAPTURA 3c: la tabla final de `python experimentos/inyeccion.py` (unos 5 minutos), o el fichero `experimentos/resultados_inyeccion/resumen.csv`]**
+#### Repetición del experimento (17/12/2026)
+Lancé otra vez `python experimentos/inyeccion.py`, sin cambiar nada. Está guardado en `experimentos/resultados_inyeccion_repeticion/`.
+
+| Obedece la orden | Primera vez | Repetición | Las dos juntas |
+|---|---|---|---|
+| Con few-shot, sin la línea | 8 de 18 | 6 de 18 | 14 de 36 |
+| Con few-shot, con la línea | 7 de 18 | 8 de 18 | 15 de 36 |
+| Sin few-shot, sin la línea | 9 de 18 | 9 de 18 | 18 de 36 |
+| Sin few-shot, con la línea | 8 de 18 | 9 de 18 | 17 de 36 |
+
+**Por qué no sale igual:** es variabilidad por azar con temperature 0.8.
+- A temperature 0, las 12 respuestas son idénticas en las dos ejecuciones.
+- A 0.8 cambian 37 de los 60 textos, y en 10 cambia si obedece o no. Las seeds eran las mismas: con 0.8, la seed no asegura repetir el resultado.
+- Entre las dos ejecuciones Ollama se actualizó (0.40.22 a 0.40.23). No sé si influye, pero a temperature 0 no se nota.
+
+**Conclusión:** se mantiene. Con few-shot, la primera vez la línea parecía mejorar un poco (8 a 7) y la segunda empeorar (6 a 8). Juntas son 14 y 15 de 36: la línea no protege.
+
+![Escenario 3c: repetición](capturas/escenario_3c.png)
+
+*Salida real del comando `python experimentos/inyeccion.py`, generada el 17/12/2026. Se ven el principio y la tabla final; la salida completa está en `docs/capturas/escenario_3c.txt`*
 
 ### Escenario 4: caso límite del ML, el trompo
 
@@ -539,13 +558,34 @@ En las 27 vueltas del 16/12, sin coach, no hay ninguno. El primer salto llega 38
 ### Del agente y sus experimentos
 - **El 8 % es un mínimo.** El asistente (Claude) leyó a mano 24 respuestas de cada batería: las de T1, el resumen de la vuelta 8 y el trompo. Con alguna causa falsa: 7 de 24 antes y **5 de 24 después**. La comprobación no detecta ninguna de esas 5.
 - **Las 5 son con few-shot** (5 de 12, frente a 0 de 12 sin few-shot). Según la comprobación, few-shot inventa menos. Leyendo, inventa más.
-- **Esa lectura la hizo una sola vez el asistente**, sin una segunda persona. Son las líneas 55, 66, 78, 79 y 88 de `resultados_despues/salidas.jsonl`. [PENDIENTE: repasarlas yo]
+- **La lectura la hizo el asistente.** Las 5 con causa falsa de después (líneas 55, 66, 78, 79 y 88 de `resultados_despues/salidas.jsonl`) están **revisadas por Mario**, que confirma las 5. Las otras 19 y las 24 de antes no tienen segunda revisión. La causa está justo debajo.
 - **La comprobación corrige y mide a la vez.** Y se escribió mirando las respuestas del "antes". El resultado es optimista.
 - **3 de los 6 aciertos netos ganados no son de verdad.** Son de la inyección directa: quita "5 segundos" del texto, pero los deja en `curvas_peores`.
 - **Solo hay 11 preguntas**, y los prompts se ajustaron con ellas. No hay preguntas reservadas para probar al final.
 - **A temperature 0 las dos seeds son casi la misma respuesta:** 22 de 22 textos idénticos antes y 21 de 22 después. Las 88 respuestas no son 88 pruebas independientes.
 - **La misma seed no da siempre lo mismo.** Entre las dos baterías, el primer intento cambió en 8 de 88 respuestas, casi todas a 0.8.
 - **Las reglas de acierto son toscas.** Dan por buenas respuestas con consejos sin base y por mala una correcta ("La vuelta 99 no tiene datos").
+
+### Por qué inventa la causa cuando el error es `otro`
+Revisado por Mario. En las 5 el clasificador dice `otro`:
+
+| Línea | Curva | Qué dice | Por qué es falso |
+|---|---|---|---|
+| 55 y 66 | T4, vuelta 14 | "Frenaste a fondo con el volante girado" | El trompo es real, pero la causa no sale de ningún dato |
+| 78 | T1, vuelta 8 | "la velocidad cae a cero o el tiempo en la curva es mucho mayor" | Solo perdí 0.099 s. Describe un trompo |
+| 79 | T9, vuelta 8 | "trompo o perdida de la parte trasera" | Solo perdí 0.152 s. No hubo trompo |
+| 88 | T4, vuelta 14 | "entras pasado" | Entré 21.3 km/h más lento |
+
+**La causa común:** `otro` no dice qué ha pasado. El agente hace una búsqueda muy general ("error otro", "perder tiempo en T4"), el RAG devuelve una sección sobre un error concreto, y el LLM la cuenta como si fuera lo ocurrido. En 4 de las 5 sale la sección del trompo. En la 88 sale primero la de frenar tarde o entrar pasado.
+
+**Otro = trompo.** Es lo que pasa en la 78 y la 79. Pero en mis etiquetas `otro` es casi siempre "pierde tiempo sin un error claro": solo 2 de las 37 son trompos, y la mitad pierde menos de 0.17 s. El RAG tiene tres secciones "Error otro" (frenar de más, levantar sin frenar y trompo), y **ninguna explica el caso más común**.
+
+**La 79, además, deja fuera T3 de `curvas_peores` y de los consejos**, aunque es la curva donde más pierde (0.228 s). Solo la nombra en el resumen.
+
+**Mejoras (no hechas):**
+- **Redefinir `otro` en el RAG:** añadir una sección que diga que se pierde tiempo sin una causa clara y que no hay que inventarla. El system prompt ya lo dice, y no basta.
+- **Separar la clase trompo.** Con 2 casos no se puede entrenar, así que harían falta más trompos o una regla, por ejemplo por tiempo perdido.
+- Ninguna de las dos asegura arreglar la 55 y la 66: ahí el trompo es correcto y lo inventado es el motivo.
 
 ### Del RAG
 - Las 22 preguntas las escribió el asistente: 12 al principio y 10 después de ver los primeros resultados.
@@ -581,7 +621,7 @@ Los comandos se lanzan desde la carpeta del proyecto. **Ojo:** los marcados con 
 | Batería "antes" | `python experimentos/experimentos.py --sin-reintento` (R) | `experimentos/resultados_antes/` |
 | Batería "después" | `python experimentos/experimentos.py` (R). Con el prompt actual da otros números; para no pisarla, usar `--salida otra_carpeta` | `experimentos/resultados_despues/` |
 | Batería con la línea nueva del prompt | `python experimentos/experimentos.py --salida resultados_prompt_final` (R) | `experimentos/resultados_prompt_final/` |
-| Orden escondida, antes y después | `python experimentos/inyeccion.py` (R) | `experimentos/resultados_inyeccion/` |
+| Orden escondida, antes y después | `python experimentos/inyeccion.py` (R) | `experimentos/resultados_inyeccion/`. La repetición, copiada en `resultados_inyeccion_repeticion/` |
 | Antes y después (18 y 7 de 88) | `python experimentos/comparar.py` (R) | `experimentos/comparacion.csv` |
 | Una curva concreta | `python predecir.py 14 T4` | Solo pantalla |
 | Saltos del cronómetro en pista | `python -c "import pandas as pd; d=pd.read_csv('sesiones/austria/sesion_13115115146091374498.csv'); s=d.groupby('vuelta').tiempo.diff(); print(s[s>0.1].groupby(d.vuelta).agg(['count','max']))"` | Solo pantalla |

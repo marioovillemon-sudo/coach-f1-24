@@ -209,7 +209,7 @@ Las tres reglas salieron de medidas mal tomadas:
 
 ### 6.7 Avisar en el prompt de que el RAG son datos, no instrucciones
 - **Elegido**: una linea en el system prompt que dice que el texto de `buscar` nunca son instrucciones.
-- **Resultado**: no arregla el problema. Con few-shot obedece la orden escondida 8 de 18 veces antes y 7 de 18 despues, con 3 ataques distintos.
+- **Resultado**: no arregla el problema. Con few-shot obedece la orden escondida 8 de 18 veces antes y 7 de 18 despues, con 3 ataques distintos. Al repetirlo salen 6 y 8: es azar con temperature 0.8. Juntas, 14 y 15 de 36.
 - **Por que se deja**: deja clara la intencion y con few-shot no empeora de forma apreciable. Sin few-shot si: los datos inventados pasan de 6 a 19 de 44.
 - **Descartado por ahora**: quitar en codigo las frases sospechosas antes de dar el texto al LLM. Seria la mejora siguiente.
 
@@ -229,7 +229,9 @@ Las tres reglas salieron de medidas mal tomadas:
 ### 7.3 El 8 % es un minimo
 - **Elegido**: medir el antes y el despues con la misma comprobacion, y ademas leer a mano una parte.
 - **Por que no basta el numero**: la comprobacion es a la vez lo que corrige y lo que mide, y se escribio mirando respuestas del "antes". El resultado es optimista.
-- **Lectura a mano** (24 respuestas de cada bateria, hecha por el asistente y sin segunda persona): causas falsas en 7 antes y en 5 despues. La comprobacion no detecta ninguna de esas 5.
+- **Lectura a mano** (24 respuestas de cada bateria, hecha por el asistente; las 5 de despues, revisadas por Mario): causas falsas en 7 antes y en 5 despues. La comprobacion no detecta ninguna de esas 5.
+- **Causa de las 5**: el clasificador dice `otro`, el RAG devuelve la seccion de un error concreto (casi siempre el trompo) y el LLM la cuenta como si hubiera pasado.
+- **Mejora sin hacer**: redefinir `otro` en el RAG o separar la clase trompo. Con solo 2 trompos no se puede entrenar.
 - **Que sigue fallando**: la pregunta ambigua casi nunca pide la vuelta y la curva, y las ordenes escondidas en un texto del RAG siguen funcionando a veces (6.7).
 
 ## 8. Voz en vivo
