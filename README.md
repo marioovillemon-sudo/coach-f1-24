@@ -216,7 +216,7 @@ python -m unittest test_curvas                 # uno solo
 | `coach_vivo.py` | Coach por voz mientras se conduce |
 | `experimentos/` | Bateria de preguntas, salidas y comparacion |
 | `test_*.py` | Tests |
-| `docs/` | Documentos de decisiones y de medicion |
+| `docs/` | Informe, documentos de decisiones y de medicion, y `capturas/` (salida de cada comando en texto y en imagen) |
 
 Cada fila de `sesion_XXX.csv` es un paquete Car Telemetry (velocidad, pedales, volante, marcha, rpm y DRS), con el ultimo Motion (posicion y fuerzas G) y Lap Data (vuelta, distancia, tiempo, sector y vuelta invalida) recibidos.
 

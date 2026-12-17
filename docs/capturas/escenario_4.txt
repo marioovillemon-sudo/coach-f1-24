@@ -1,0 +1,22 @@
+> python agente.py "Que me paso en T4 en la vuelta 14?"
+Herramientas usadas:
+  predecir_error {'vuelta': '14', 'curva': 'T4'}
+    -> {"vuelta": 14, "curva": "T4", "error": "otro", "tiempo_perdido": 7.704, "tiempo_estimado": 0.467, "diferencias": {"frenada_m": -5.7, "entrada_kmh": -21.3, "minima_kmh": 0.0, "gas_m": 28.1}}
+  buscar {'pregunta': 'como frenar en una curva de alta velocidad'}
+    -> [{"texto": "Tecnica de pilotaje - Frenada en recta\nLa frenada sirve para llegar a la curva con la velocidad justa, no para parar el coche lo maximo posible.\n- Pisa fuerte desde el principio, con el coche recto, y ve soltando segun baja la velocidad. La mayor parte de la deceleracion se hace en rec
+Respuesta:
+{
+  "resumen": "En T4 de la vuelta 14, frenas demasiado fuerte y pierdes tiempo en el centro de la curva.",
+  "curvas_peores": [
+    {
+      "curva": "T4",
+      "error": "otro",
+      "tiempo_perdido": 7.704
+    }
+  ],
+  "consejos": [
+    "Suelta el freno un poco antes, sin mover el punto donde empiezas a frenar. Prueba con menos presion, sobre todo en curvas rapidas. Solo al final retrasa el punto de frenada, sobre todo en horquillas. Sube la velocidad de paso poco a poco. Si empiezas a perder en la salida, ya te has pasado."
+  ]
+}
+Problemas: ninguno
+Segundos: 26.91

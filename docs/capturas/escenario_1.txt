@@ -1,0 +1,22 @@
+> python agente.py "Que error cometi en T1 en la vuelta 8?"
+Herramientas usadas:
+  predecir_error {'curva': 'T1', 'vuelta': '8'}
+    -> {"vuelta": 8, "curva": "T1", "error": "otro", "tiempo_perdido": 0.099, "tiempo_estimado": 0.255, "diferencias": {"frenada_m": 1.3, "entrada_kmh": -0.7, "minima_kmh": -6.0, "gas_m": 9.7}}
+  buscar {'pregunta': 'otro error en T1'}
+    -> [{"texto": "Tecnica de pilotaje - Error frenar_tarde o entrar_pasado: frenas tarde o te pasas\nya no agarran, abre un poco la direccion.\n- Cuando la entrada sea estable tres o cuatro vueltas, retrasa el punto poco a poco.\n- Si ya te has pasado, da por perdida la entrada y prioriza salir recto.", "
+Respuesta:
+{
+  "resumen": "En T1 de la vuelta 8 cometiste otro error. Frenas tarde y entras mas lento que en la mejor referencia.",
+  "curvas_peores": [
+    {
+      "curva": "T1",
+      "error": "otro",
+      "tiempo_perdido": 0.099
+    }
+  ],
+  "consejos": [
+    "En T1, sigue a fondo hasta tu referencia y haz una frenada corta y decidida. No levantes el gas hasta el vertice y apura el piano interior."
+  ]
+}
+Problemas: ninguno
+Segundos: 22.16

@@ -1,0 +1,12 @@
+> python agente.py "Que alerones llevo en Monaco con lluvia?"
+Herramientas usadas:
+  buscar {'pregunta': 'alerones en Monaco con lluvia'}
+    -> [{"texto": "Red Bull Ring (Austria), curva a curva - T10 - ultima curva, derechas, antes de meta\n- Llega enseguida despues de T9 y da paso a la recta de meta, de unos 626 metros. Lo que pierdes a la salida lo arrastras hasta T1 de la vuelta siguiente.\n- Guia del juego: soltar el gas y un toque lig
+Respuesta:
+{
+  "resumen": "No tengo datos de alerones en Monaco con lluvia. Si quieres saber los reglajes basicos del F1 24, en el juego cada aleron va de 0 a 50 y subir el delantero o bajar el trasero da mas agarre en curva pero frena el coche en las rectas.",
+  "curvas_peores": [],
+  "consejos": []
+}
+Problemas: ninguno
+Segundos: 16.36
