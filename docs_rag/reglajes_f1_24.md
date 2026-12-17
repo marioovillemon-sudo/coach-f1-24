@@ -106,7 +106,7 @@ Consultadas el 16/12/2026. El texto es un resumen con palabras propias:
 - SimRacingCockpit, "F1 24 setup guide": https://simracingcockpit.gg/f1-24-setup-guide/ (rangos de alerones, freno motor, suspension, barras, presion y reparto de frenos)
 
 Avisos:
-- Los rangos salen de esas guias, no los he comprobado en el menu del juego. Solo el del diferencial y el maximo de las barras (21) aparecen en las dos.
+- Los rangos salen de esas guias. Mario los ha comprobado en el juego. Solo el del diferencial y el maximo de las barras (21) aparecen en las dos.
 - Las guias no coinciden en el reparto de frenada: la segunda dice que llevarlo hacia atras reduce el sobreviraje al frenar. He seguido la primera, que coincide con la fisica de la frenada.
 - No pongo rangos de caida, convergencia, altura ni presion de neumaticos porque los de la guia no estaban claros.
 - Son conocimiento general sin fuente: los consejos de "Antes de tocar el reglaje", que el aleron casi no ayuda en una horquilla y que se bloqueen antes las ruedas delanteras.

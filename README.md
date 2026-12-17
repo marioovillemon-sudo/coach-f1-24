@@ -132,6 +132,7 @@ Cerrar `grabador.py` antes: `coach_vivo.py` escucha el mismo puerto y ya graba l
 python coach_vivo.py                  # frase por curva y resumen del agente en cada vuelta
 python coach_vivo.py --sin-agente     # sin LLM, si la grafica no puede con el juego y llama3.1
 ```
+- **Recomendado en pista: `--sin-agente`.** Con el agente hay pequenos tirones, porque el LLM y el juego comparten la grafica.
 - Esperar a oir "Coach preparado" antes de salir a pista. Ctrl+C termina.
 - Al acabar cada curva dice el error: "T7, frenaste tarde".
 - El resumen de la vuelta se oye al salir de T1 o de T3 de la vuelta siguiente.
@@ -197,6 +198,7 @@ python -m unittest test_curvas                 # uno solo
 ```
 - Sin Ollama se saltan las pruebas que llaman al LLM o a los embeddings.
 - `test_grabador.py` usa el puerto 20777: cerrar antes el grabador.
+- Con Ollama falla `test_esperado_en_top_3`: exige el 70 % y hay 15 de 22 (68 %) desde que se corrigieron los nombres de las curvas. Explicado en `docs/medicion.md`, apartado 3.
 
 ## Estructura
 

@@ -147,7 +147,7 @@
 - **Por que por metros**: si se buscara por numero, al detectar una curva mas o menos se desplazarian todos los nombres sin avisar.
 - **Sin circuito o fuera de los tramos**: nombre generico (C1, C2...).
 - **Alternativa**: leer el circuito del paquete Session del juego. Seria automatico, pero hay que leer otro paquete y cambiar el grabador.
-- **Pendiente (Mario)**: confirmar los nombres de Austria con un mapa.
+- Nombres de Austria confirmados con un mapa el 17/12/2026: T3 Remus, T4 Schlossgold, T6 Rauch, T7 Wurth y T9 Rindt. En las notas del RAG estaban mal T4 y T7.
 
 ### Arreglos del etiquetador antes de etiquetar
 - **Etiquetas por nombre**: `etiquetas_*.csv` guarda tambien la columna `nombre`, y al cargar se empareja por vuelta + nombre. `curva` queda solo como informacion.
@@ -493,3 +493,19 @@ He leido las 24 respuestas de cada bateria a "Que error cometi en T1", "Resume l
 **Por que se deja few-shot activado**: respuestas mas cortas y rapidas y, con el prompt final, muchos menos datos inventados que sin el.
 
 **Alternativa sin hacer**: quitar en codigo las frases sospechosas antes de dar el texto al LLM.
+
+## Prueba en pista y nombres corregidos (17/12/2026)
+
+**Prueba en pista (Mario)**
+- `--sin-agente`: avisos correctos, a tiempo y se oyen bien.
+- Con agente: el resumen tiene sentido y no tapa ninguna curva, pero hay pequenos tirones. Recomendado en pista: `--sin-agente`.
+- Los tirones se ven en el CSV: 24 saltos del cronometro de mas de 0.1 s en las vueltas 5 y 6, y ninguno en las vueltas 1 a 4 ni en la sesion del 16/12.
+- La sesion de hoy se guarda en el repo, pero no entra en el entrenamiento ni en la referencia. **No lanzar `referencia.py --rehacer`**: cambiaria la referencia con la que se etiqueto.
+
+**RAG con los nombres corregidos** (sustituye a los numeros del paso 5)
+- `nomic-embed-text` 800/150: top 1 de 5 y top 3 de **15 de 22** (antes 17). Sin prefijos 9 y sin titulos 11.
+- Fallan dos preguntas mas, de T3 y T6. No se retocan los titulos: seria ajustarlos a las preguntas del test.
+- `test_esperado_en_top_3` falla, porque exige el 70 %. Los otros 61 tests pasan.
+- Las baterias del agente son de antes de este cambio.
+
+**Reglajes**: Mario ha comprobado los rangos en el juego.

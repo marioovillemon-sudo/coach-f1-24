@@ -22,7 +22,7 @@ Como leer los datos: "Datos de Mario" son metros y velocidades de sus vueltas en
 - Si aqui tienes que levantar, el problema viene de T1: has salido mal colocado o con poca velocidad.
 - Datos de Mario: la hace a fondo. No se analiza porque no hay frenada.
 
-## T3 - horquilla a derechas en subida, la mas lenta
+## T3 - Remus, horquilla a derechas en subida, la mas lenta
 - Es la curva mas lenta del circuito y uno de los mejores sitios para adelantar. Se llega muy rapido, cuesta arriba.
 - Guia del juego: frenar en el cartel de 100 metros, 3a marcha (2a si hace falta), unos 75 km/h de minima.
 - Entrar desde la izquierda del todo y girar un poco antes de lo natural, porque el coche tiende a irse largo.
@@ -30,7 +30,7 @@ Como leer los datos: "Datos de Mario" son metros y velocidades de sus vueltas en
 - Gas progresivo: en marcha corta las ruedas patinan. Subir a 4a pronto ayuda. No subas al piano exterior acelerando, quita traccion.
 - Datos de Mario: curva entre los metros 1370 y 1435, minima habitual de unos 68 km/h. Mejor paso: frena en el 1274, minima de 76 km/h y gas a fondo en el 1423.
 
-## T4 - Rauch, derechas, frenada cuesta abajo
+## T4 - Schlossgold, derechas, frenada cuesta abajo
 - La pista baja y la curva cae hacia fuera, asi que el coche se abre solo. Es donde mas facil es equivocarse: muchos acaban en la grava de la salida.
 - Guia del juego: frenar hacia los 80 metros, 3a marcha, unos 115 km/h de minima. Suelta el freno poco a poco mientras giras.
 - Entrar pegado al piano izquierdo y tocar solo un poco el piano interior. Si coges demasiado, el coche se descoloca.
@@ -43,14 +43,14 @@ Como leer los datos: "Datos de Mario" son metros y velocidades de sus vueltas en
 - A fondo. Aprovecha para llevar el coche a la derecha de la pista antes de T6.
 - Datos de Mario: la hace a fondo. No se analiza porque no hay frenada.
 
-## T6 - izquierdas rapida, vertice ciego
+## T6 - Rauch, izquierdas rapida, vertice ciego
 - La pista baja y el vertice se ve muy tarde: hay que girar casi a ciegas. Hace falta una referencia fija.
 - Guia del juego: colocarse pronto a la derecha del todo, un toque de freno de un 20 % para ayudar a girar, 5a marcha. Da 210 km/h de minima para el grupo T6-T8. La referencia es la valla naranja.
 - Acercate al piano interior sin tocarlo. Acelera fuerte a la salida y usa el piano derecho, con cuidado con la grava.
 - Es una curva en U: importa mas mantener la velocidad que frenar tarde. Si frenas de mas lo arrastras hasta T7.
 - Datos de Mario: curva entre los metros 2640 y 2850, minima habitual de unos 185 km/h. Mejor paso: frena en el 2629, minima de 185 km/h y gas a fondo en el 2780. Va por debajo de la guia: parece que hay margen en velocidad de paso.
 
-## T7 - Graz, izquierdas rapida
+## T7 - Wurth, izquierdas rapida
 - El coche baja a una hondonada y vuelve a subir. Va enlazada con T6: una mala salida de T6 ya condiciona esta curva.
 - Guia del juego: sin frenar, solo una levantada corta en la entrada. Girar cuando se acaba el piano de la salida de T6.
 - Acercate al piano interior sin tocarlo.
@@ -63,7 +63,7 @@ Como leer los datos: "Datos de Mario" son metros y velocidades de sus vueltas en
 - A fondo. Si tienes que levantar, revisa la salida de T7.
 - Datos de Mario: la hace a fondo. No se analiza porque no hay frenada.
 
-## T9 - Jochen Rindt, derechas muy rapida
+## T9 - Rindt, derechas muy rapida
 - Derechas en bajada. Se entra a unos 250 km/h y la salida casi no se ve.
 - Guia del juego: 7a marcha, solo una levantada ligera y sin frenar. Da 260 km/h de minima para T9 y T10 juntas, asi que es solo orientativo. Girar hacia el cartel de 50 metros.
 - Apoya el piano interior para abrir la trazada y usa el piano exterior sin pasarte de los limites de pista.
@@ -85,6 +85,7 @@ Consultadas el 16/12/2026. El texto es un resumen con palabras propias:
 - F1 Chronicle, "Red Bull Ring Track Guide: A Corner-by-Corner Breakdown": https://f1chronicle.com/red-bull-ring-track-guide-a-corner-by-corner-breakdown/ (subida de T1, T2 a fondo)
 
 Avisos:
+- Los nombres de T3, T4, T6, T7 y T9 los ha confirmado Mario con un mapa.
 - La guia del juego agrupa T6-T8 y T9-T10 y da una sola velocidad minima por grupo. No se sabe seguro de que curva es.
 - Los datos de Mario salen de referencia_austria.csv y de su telemetria, no de una web. Si se rehace la referencia hay que actualizarlos aqui.
 - Las webs no coinciden en velocidades: F1 Chronicle da T8 a 180 km/h, T9 a 160 y T10 a 140, y dice que la mas lenta es T4. No uso esos numeros porque no cuadran con la web del circuito ni con la telemetria.

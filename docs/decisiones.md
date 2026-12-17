@@ -56,7 +56,7 @@ Las decisiones marcadas con **[fallo]** no estaban previstas: se tomaron al ver 
 - **Que paso**: si cada sesion detecta sus curvas, 5 m de diferencia cambian el tiempo entre 0.06 y 0.1 s, mas que el umbral de `ok` (0.05 s).
 - **Elegido**: los metros y la longitud del circuito van fijos en `circuitos.py`. El detector queda para circuitos nuevos.
 - **Descartado**: buscar el nombre por numero de curva. Una curva de mas o de menos desplazaria todos los nombres sin avisar.
-- **Se pierde**: hay que preparar cada circuito a mano. Los nombres de Austria siguen pendientes de confirmar con un mapa.
+- **Se pierde**: hay que preparar cada circuito a mano.
 
 ### 2.4 Limpieza: vale el ultimo intento
 - **Elegido**: si la distancia vuelve atras, se quitan las filas del intento anterior. Se descartan las vueltas que no llegan al 95 % de la longitud.
@@ -150,14 +150,15 @@ Las tres reglas salieron de medidas mal tomadas:
 ### 5.1 Cortar por secciones, con un maximo de 800 caracteres
 - **Elegido**: un trozo por seccion `##`. Si pasa de 800 caracteres se parte con 150 de solape, sin cortar palabras. Cada trozo lleva delante el titulo del documento y el de la seccion. Salen 41 trozos.
 - **Por que**: cada seccion trata un solo tema y se entiende sola. El solape evita cortar una idea.
-- **Descartado**: cortar cada N caracteres (mezcla temas). Trozos de 400: aciertan mas a la primera (8 frente a 5 de 22), pero menos en el top 3 (15 frente a 17), y el agente recibe los 3.
+- **Descartado**: cortar cada N caracteres (mezcla temas). Trozos de 400: aciertan mas a la primera (7 frente a 5 de 22), pero uno menos en el top 3 (14 frente a 15), y el agente recibe los 3.
 - **Ojo**: 800 y 1500 dan lo mismo, porque solo 3 secciones pasan de 800.
 
 ### 5.2 nomic-embed-text con sus prefijos
 - **Elegido**: `search_document: ` al guardar y `search_query: ` al preguntar, como pide el modelo.
-- **Por que**: lo pide el enunciado. Sin los prefijos el top 3 baja de 17 a 10 de 22, y sin los titulos a 11.
-- **Descartado**: `bge-m3`. Acierta mas a la primera (12 de 22) y separa mejor lo que esta fuera de tema, pero acierta menos en el top 3 (15).
-- **Se pierde**: fallan 5 de 22 preguntas en el top 3. Con 22 preguntas, una diferencia de 1 o 2 no demuestra nada.
+- **Por que**: lo pide el enunciado. Sin los prefijos el top 3 baja de 15 a 9 de 22, y sin los titulos a 11.
+- **Descartado**: `bge-m3`. Acierta mas a la primera (12 de 22) y separa mejor lo que esta fuera de tema, y en el top 3 empata (15). Se descarta por el enunciado, no por los resultados.
+- **Nombres corregidos**: antes el top 3 era 17. Al poner bien los nombres de las curvas bajo a 15. Se quedan los correctos, y no se retocan los titulos para subir la nota.
+- **Se pierde**: fallan 7 de 22 preguntas en el top 3. Con 22 preguntas, una diferencia de 1 o 2 no demuestra nada.
 
 ### 5.3 La curva o el error que nombra la pregunta sale siempre [fallo]
 - **Que paso**: al preguntar por la T5 no salia su seccion. Los embeddings no distinguen bien T5 de T8.
@@ -266,4 +267,8 @@ Las tres reglas salieron de medidas mal tomadas:
 - **Elegido**: `--sin-agente` mantiene las frases y da un resumen fijo.
 - **Por que**: la grafica tiene 8 GB, y con llama3.1 cargado ya estaban ocupados 7.6 sin el juego.
 
-Sin probar en pista con el juego.
+### 8.9 En pista, mejor sin agente
+- **Que paso** (prueba del 17/12/2026): los avisos por curva llegan a tiempo y son correctos. Con agente el resumen tiene sentido y no tapa ninguna curva, pero hay pequenos tirones.
+- **En los datos**: en las vueltas 5 y 6 el cronometro salta mas de 0.1 s en 24 ocasiones (hasta 0.30 s). En las vueltas 1 a 4, en ninguna.
+- **Elegido**: modo recomendado en pista, `--sin-agente`. El agente se usa despues, con el juego cerrado.
+- **Se pierde**: el resumen con consejos mientras se conduce.

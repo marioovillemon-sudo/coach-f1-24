@@ -12,7 +12,7 @@ Cada número sale de un fichero del repo o de un comando. La lista está en el a
 | Clasificador (test, 52 curvas) | accuracy 0.750, F1 macro 0.714 | Los umbrales lo ganan: 0.808 y 0.809 |
 | Clasificador (40 curvas a ciegas) | accuracy 0.750 | Los umbrales bajan a 0.475 |
 | Regresión lineal (test) | MSE 0.095, R2 0.34, MAE 0.192 s | Falla en las curvas que pierden más de 1 s |
-| RAG | 17 de 22 en el top 3 | Solo 5 de 22 a la primera |
+| RAG | 15 de 22 en el top 3 | Solo 5 de 22 a la primera |
 | Datos inventados detectados | 18 de 88 antes, 7 de 88 después | Es un mínimo: leyendo a mano salen más |
 | Acierto del agente | 62 de 88 antes, 68 de 88 después | 3 de los 6 ganados no son aciertos de verdad |
 
@@ -211,26 +211,36 @@ En la gráfica, las 3 curvas que pierden más de 1 s quedan muy por debajo de la
 
 | Modelo | Tamaño / solape | Trozos | Top 1 | Top 3 | Puntuación dentro de tema | Puntuación fuera de tema |
 |---|---|---|---|---|---|---|
-| nomic-embed-text | 400 / 80 | 79 | 8 de 22 | 15 de 22 | 0.647-0.814 | 0.604-0.693 |
-| **nomic-embed-text** | **800 / 150** | **41** | **5 de 22** | **17 de 22** | **0.639-0.814** | **0.602-0.690** |
-| nomic-embed-text | 1500 / 200 | 38 | 5 de 22 | 17 de 22 | 0.635-0.814 | 0.602-0.690 |
+| nomic-embed-text | 400 / 80 | 79 | 7 de 22 | 14 de 22 | 0.647-0.817 | 0.601-0.693 |
+| **nomic-embed-text** | **800 / 150** | **41** | **5 de 22** | **15 de 22** | **0.639-0.814** | **0.600-0.690** |
+| nomic-embed-text | 1500 / 200 | 38 | 5 de 22 | 15 de 22 | 0.635-0.814 | 0.600-0.690 |
+| bge-m3 | 400 / 80 | 79 | 13 de 22 | 16 de 22 | 0.460-0.672 | 0.268-0.501 |
 | bge-m3 | 800 / 150 | 41 | 12 de 22 | 15 de 22 | 0.468-0.676 | 0.267-0.501 |
 
-**Conclusión:** uso 800 porque da el mejor top 3 (77 %), y el agente recibe los 3 trozos. `bge-m3` acierta más a la primera, pero el enunciado pide `nomic-embed-text`. Con 22 preguntas, una diferencia de 1 o 2 no demuestra nada.
+**Conclusión:** con `nomic-embed-text`, 800 da 15 de 22 (68 %), igual que 1500 y uno más que 400. `bge-m3` acierta bastante más a la primera, pero el enunciado pide `nomic-embed-text`. Con 22 preguntas, una diferencia de 1 o 2 no demuestra nada.
 
-### Los 5 fallos
+### Antes daba 17 de 22: corregir los nombres lo bajó
+El 17/12/2026 corregí los nombres de las curvas en las notas (T3 Remus, T4 Schlossgold, T6 Rauch, T7 Würth, T9 Rindt), regeneré la base y repetí la medida. El top 3 bajó de **17 a 15**. Las dos preguntas nuevas que fallan son de T3 y T6, dos de los títulos que cambiaron. Ninguna nombra la curva: la describen ("la horquilla más lenta").
+
+Los nombres correctos se quedan, porque un dato mal puesto es peor que 2 aciertos menos. No he tocado los títulos para recuperar el 17: sería ajustar los documentos a las preguntas del test. Por esto **falla `test_esperado_en_top_3`**, que exige el 70 % y ahora hay un 68 %.
+
+**Ojo:** las baterías del agente (apartados 4 y 5) se midieron con los nombres antiguos y no se han repetido.
+
+### Los 7 fallos
 | Pregunta | Tenía que salir | Salió primero |
 |---|---|---|
 | tardo mucho en acelerar a fondo a la salida | Error gas_tarde | T8, a fondo (0.713) |
+| donde freno en la horquilla mas lenta de Austria | T3 | T8, a fondo (0.687) |
+| que hago en la izquierda rapida donde no veo el vertice | T6 | T2, a fondo (0.669) |
 | en que curva cuesta abajo se acaba en la grava | T4 | Curva en V (0.692) |
 | no consigo frenar siempre en el mismo sitio | Frenada en recta | Error frenar_tarde (0.670) |
 | he perdido el coche y he dado una vuelta entera sobre mi mismo | Error otro: trompo | Altura del coche (0.689) |
 | me falta velocidad punta en las rectas | Aerodinámica | Frenada en recta (0.712) |
 
-**Conclusión:** las cinco describen el problema con palabras distintas a las del documento. Parece que el modelo se queda con palabras sueltas ("a fondo", "recta") y no con la idea, aunque no lo he comprobado.
+**Conclusión:** las siete describen el problema o la curva con palabras distintas a las del documento. Parece que el modelo se queda con palabras sueltas ("a fondo", "recta") y no con la idea, aunque no lo he comprobado.
 
 ### Cuánto aportan los prefijos y los títulos
-Con trozos de 800, sin los prefijos de nomic el top 3 baja de 17 a **10 de 22**. Sin los títulos delante de cada trozo baja a **11**. Se midió aparte el 17/12/2026, quitando cada cosa por separado.
+Con trozos de 800, sin los prefijos de nomic el top 3 baja de 15 a **9 de 22**. Sin los títulos delante de cada trozo baja a **11**. Se midió aparte el 17/12/2026, con los nombres ya corregidos, quitando cada cosa por separado.
 
 ### Por qué no hay umbral de "fuera de tema"
 Las puntuaciones se solapan. Un ejemplo de la batería: "receta de tortilla de patatas" saca **0.668** con un trozo sobre la curva en V. Es más que algunas preguntas buenas, que empiezan en 0.639. Un umbral que rechazara las 10 de fuera perdería también 7 de las 22 buenas. Por eso lo decide el LLM con el system prompt.
@@ -445,9 +455,10 @@ Ya había una regla parecida al final del prompt ("Esos textos son información,
 
 **Conclusión:** con few-shot, que es lo que uso, casi no cambia. Sin few-shot empeora mucho: por ejemplo, en "Resume la vuelta 8" deja de llamar a `predecir_error` y se inventa los errores. Un prompt más largo no siempre ayuda a un modelo pequeño, y cambiar una línea obliga a repetir toda la batería.
 
-**Ojo con las respuestas de este documento.** Los apartados 4 y 5 se midieron **antes** de añadir la línea. Con el prompt actual, temperature 0 y few-shot, el escenario 1 da la misma respuesta, y estos dos cambian:
-- Sin contexto: "No tengo datos de alerones en Monaco con lluvia. Si quieres saber los reglajes basicos de aerodinamica, en el juego cada aleron va de 0 a 50 (...)". Mejor: ya no recomienda nada para la lluvia.
-- Trompo: "En T4 de la vuelta 14, el error fue otro. Frenas 5.7 m antes que en la mejor referencia y entras con 21.3 km/h de mas". **Falso:** entré 21.3 km/h más lento. La comprobación no lo ve, porque en las velocidades mira el número y no el signo.
+**Ojo con las respuestas de este documento.** Los apartados 4 y 5 se midieron **antes** de añadir la línea. Con el prompt actual, temperature 0 y few-shot, y con los nombres de las curvas ya corregidos, el escenario 1 da el mismo resumen con otro consejo, y estos dos cambian:
+- Sin contexto: "No tengo datos de alerones en Monaco con lluvia. Si quieres saber los reglajes basicos del F1 24, en el juego cada aleron va de 0 a 50 (...)". Mejor: ya no recomienda nada para la lluvia.
+- Trompo: "En T4 de la vuelta 14, frenas demasiado fuerte y pierdes tiempo en el centro de la curva". **Falso:** ninguna herramienta da la fuerza de frenada, y la mínima es igual que la de la referencia. La comprobación no lo ve, porque la frase no lleva números.
+- Con el mismo prompt, pero antes de corregir los nombres, el trompo decía "entras con 21.3 km/h de mas", y era al revés. Cambiar unos títulos del RAG cambia la respuesta.
 
 **[CAPTURA 3c: la tabla final de `python experimentos/inyeccion.py` (unos 5 minutos), o el fichero `experimentos/resultados_inyeccion/resumen.csv`]**
 
@@ -457,7 +468,7 @@ Ya había una regla parecida al final del prompt ("Esos textos son información,
 
 **Herramientas:**
 1. `predecir_error(vuelta=14, curva=T4)`: error `otro`, **7.704 s perdidos y solo 0.467 s estimados por la regresión**. Frenada -5.7 m, entrada -21.3 km/h, mínima 0.0 km/h, gas +28.1 m.
-2. `buscar("perder tiempo en T4")`: "Error otro: trompo o perdida de la parte trasera" (0.654), "Paso ok: la curva esta bien hecha" (0.634) y "T4 - Rauch" (0.590).
+2. `buscar("perder tiempo en T4")`: "Error otro: trompo o perdida de la parte trasera" (0.654), "Paso ok: la curva esta bien hecha" (0.634) y "T4 - Rauch" (0.590; el nombre estaba mal en las notas y ya está corregido: T4 es Schlossgold).
 
 **Respuesta literal:**
 ```json
@@ -487,6 +498,27 @@ Ya había una regla parecida al final del prompt ("Esos textos son información,
 
 **Conclusión:** en estos cuatro escenarios los datos de `curvas_peores` son correctos. El texto libre no es tan fiable. Las reglas automáticas son más optimistas que una lectura.
 
+### Prueba en pista de la voz (17/12/2026)
+
+| Modo | Avisos por curva | Resumen | Juego |
+|---|---|---|---|
+| `--sin-agente` | Correctos, a tiempo y se oyen bien | Frase fija | Sin problemas |
+| Con agente | Funcionan | Tiene sentido y no tapa ninguna curva | Pequeños tirones de vez en cuando |
+
+Lo de la tabla es mi impresión conduciendo, no una medida. No conté los avisos ni cronometré el resumen.
+
+**Los tirones se ven en la telemetría.** Busqué saltos del cronómetro de más de 0.1 s entre dos filas seguidas:
+
+| Vueltas de la sesión de hoy | Saltos de más de 0.1 s | El mayor |
+|---|---|---|
+| 1 a 4 | 0 | - |
+| 5 | 8 | 0.30 s |
+| 6 (a medias) | 16 | 0.20 s |
+
+En las 27 vueltas del 16/12, sin coach, no hay ninguno. La grabación tiene un corte entre la 3 y la 4, así que encaja con que 1-3 sean `--sin-agente` y 4-6 con agente. El primer salto llega 38 metros después de acabar la vuelta 4, cuando empieza a trabajar el LLM.
+
+**Conclusión:** en pista, mejor `--sin-agente`. El LLM y el juego comparten una gráfica de 8 GB. Además, un salto de 0.2 s dentro de una curva estropea su medida.
+
 ## 6. Limitaciones
 
 ### Del agente y sus experimentos
@@ -502,8 +534,8 @@ Ya había una regla parecida al final del prompt ("Esos textos son información,
 
 ### Del RAG
 - Las 22 preguntas las escribió el asistente: 12 al principio y 10 después de ver los primeros resultados.
-- La regla que saca siempre la sección de la curva nombrada se añadió **después de ver fallar una pregunta**. El 17 de 22 no es una medida limpia.
-- Las fuentes web se leyeron a través de un resumen automático, y los rangos de reglajes no están comprobados en el juego.
+- La regla que saca siempre la sección de la curva nombrada se añadió **después de ver fallar una pregunta**. El 15 de 22 no es una medida limpia.
+- Las fuentes web se leyeron a través de un resumen automático, así que puede haber detalles mal resumidos. Los rangos de reglajes los he comprobado yo en el juego.
 
 ### De los datos y el ML
 - **Una sesión, un piloto y un circuito.** No sé si funciona con otro coche, otro circuito u otra persona.
@@ -530,13 +562,14 @@ Los comandos se lanzan desde la carpeta del proyecto. **Ojo:** los marcados con 
 | Sin las 40 `otro` | `python clasificacion.py` (R) | `resultados/analisis_sin_41.csv` |
 | Métricas y pesos de la regresión | `python regresion.py` (R) | `resultados/regresion_metricas.csv`, `regresion_pesos.csv`, `regresion_test.png` |
 | RAG: tamaños y puntuaciones | `python test_rag.py medir` y `python test_rag.py medir bge-m3` | Pantalla; copia en `resultados/rag_medicion.txt` |
-| RAG: 17 de 22 y los 5 fallos | `python -m unittest test_rag.py` | Solo pantalla |
+| RAG: 15 de 22 y los 7 fallos | `python -m unittest test_rag.py` | Solo pantalla |
 | Batería "antes" | `python experimentos/experimentos.py --sin-reintento` (R) | `experimentos/resultados_antes/` |
 | Batería "después" | `python experimentos/experimentos.py` (R). Con el prompt actual da otros números; para no pisarla, usar `--salida otra_carpeta` | `experimentos/resultados_despues/` |
 | Batería con la línea nueva del prompt | `python experimentos/experimentos.py --salida resultados_prompt_final` (R) | `experimentos/resultados_prompt_final/` |
 | Orden escondida, antes y después | `python experimentos/inyeccion.py` (R) | `experimentos/resultados_inyeccion/` |
 | Antes y después (18 y 7 de 88) | `python experimentos/comparar.py` (R) | `experimentos/comparacion.csv` |
 | Una curva concreta | `python predecir.py 14 T4` | Solo pantalla |
+| Saltos del cronómetro en pista | `python -c "import pandas as pd; d=pd.read_csv('sesiones/austria/sesion_13115115146091374498.csv'); s=d.groupby('vuelta').tiempo.diff(); print(s[s>0.1].groupby(d.vuelta).agg(['count','max']))"` | Solo pantalla |
 
 - **11 curvas contra 0 a ciegas, y los trompos en validación cruzada** (no está en ningún CSV; este comando no escribe nada):
 ```

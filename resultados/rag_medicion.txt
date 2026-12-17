@@ -1,31 +1,31 @@
 Modelo nomic-embed-text
 
 Tamano 400, solape 80: 79 trozos
-  Top 1: 8 de 22
-  Top 3: 15 de 22
-  Mejor puntuacion dentro de tema: 0.647 a 0.814
-  Mejor puntuacion fuera de tema:  0.604 a 0.693
-  Preguntas buenas que perderia un umbral que rechace todo lo de fuera: 7 de 22
+  Top 1: 7 de 22
+  Top 3: 14 de 22
+  Mejor puntuacion dentro de tema: 0.647 a 0.817
+  Mejor puntuacion fuera de tema:  0.601 a 0.693
+  Preguntas buenas que perderia un umbral que rechace todo lo de fuera: 8 de 22
 
 Tamano 800, solape 150: 41 trozos
   Top 1: 5 de 22
-  Top 3: 17 de 22
+  Top 3: 15 de 22
   Mejor puntuacion dentro de tema: 0.639 a 0.814
-  Mejor puntuacion fuera de tema:  0.602 a 0.690
+  Mejor puntuacion fuera de tema:  0.600 a 0.690
   Preguntas buenas que perderia un umbral que rechace todo lo de fuera: 7 de 22
 
 Tamano 1500, solape 200: 38 trozos
   Top 1: 5 de 22
-  Top 3: 17 de 22
+  Top 3: 15 de 22
   Mejor puntuacion dentro de tema: 0.635 a 0.814
-  Mejor puntuacion fuera de tema:  0.602 a 0.690
+  Mejor puntuacion fuera de tema:  0.600 a 0.690
   Preguntas buenas que perderia un umbral que rechace todo lo de fuera: 7 de 22
 Modelo bge-m3
 
 Tamano 400, solape 80: 79 trozos
-  Top 1: 12 de 22
+  Top 1: 13 de 22
   Top 3: 16 de 22
-  Mejor puntuacion dentro de tema: 0.454 a 0.678
+  Mejor puntuacion dentro de tema: 0.460 a 0.672
   Mejor puntuacion fuera de tema:  0.268 a 0.501
   Preguntas buenas que perderia un umbral que rechace todo lo de fuera: 3 de 22
 
@@ -39,6 +39,6 @@ Tamano 800, solape 150: 41 trozos
 Tamano 1500, solape 200: 38 trozos
   Top 1: 12 de 22
   Top 3: 15 de 22
-  Mejor puntuacion dentro de tema: 0.469 a 0.676
+  Mejor puntuacion dentro de tema: 0.470 a 0.676
   Mejor puntuacion fuera de tema:  0.258 a 0.501
   Preguntas buenas que perderia un umbral que rechace todo lo de fuera: 3 de 22
