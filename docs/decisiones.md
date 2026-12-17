@@ -269,6 +269,6 @@ Las tres reglas salieron de medidas mal tomadas:
 
 ### 8.9 En pista, mejor sin agente
 - **Que paso** (prueba del 17/12/2026): los avisos por curva llegan a tiempo y son correctos. Con agente el resumen tiene sentido y no tapa ninguna curva, pero hay pequenos tirones.
-- **En los datos**: en las vueltas 5 y 6 el cronometro salta mas de 0.1 s en 24 ocasiones (hasta 0.30 s). En las vueltas 1 a 4, en ninguna.
+- **En los datos**: en las vueltas 5 y 6 el cronometro salta mas de 0.1 s en 24 ocasiones (hasta 0.30 s). En las vueltas 1 a 3 (`--sin-agente`) y en la 4 (con agente, pero aun sin vuelta que resumir), en ninguna.
 - **Elegido**: modo recomendado en pista, `--sin-agente`. El agente se usa despues, con el juego cerrado.
 - **Se pierde**: el resumen con consejos mientras se conduce.

@@ -499,13 +499,13 @@ He leido las 24 respuestas de cada bateria a "Que error cometi en T1", "Resume l
 **Prueba en pista (Mario)**
 - `--sin-agente`: avisos correctos, a tiempo y se oyen bien.
 - Con agente: el resumen tiene sentido y no tapa ninguna curva, pero hay pequenos tirones. Recomendado en pista: `--sin-agente`.
-- Los tirones se ven en el CSV: 24 saltos del cronometro de mas de 0.1 s en las vueltas 5 y 6, y ninguno en las vueltas 1 a 4 ni en la sesion del 16/12.
+- Los tirones se ven en el CSV: 24 saltos del cronometro de mas de 0.1 s en las vueltas 5 y 6, y ninguno en las vueltas 1 a 4 ni en la sesion del 16/12. Mario confirma que 1-3 fueron `--sin-agente` y desde la 4 con agente.
 - La sesion de hoy se guarda en el repo, pero no entra en el entrenamiento ni en la referencia. **No lanzar `referencia.py --rehacer`**: cambiaria la referencia con la que se etiqueto.
 
 **RAG con los nombres corregidos** (sustituye a los numeros del paso 5)
 - `nomic-embed-text` 800/150: top 1 de 5 y top 3 de **15 de 22** (antes 17). Sin prefijos 9 y sin titulos 11.
 - Fallan dos preguntas mas, de T3 y T6. No se retocan los titulos: seria ajustarlos a las preguntas del test.
-- `test_esperado_en_top_3` falla, porque exige el 70 %. Los otros 61 tests pasan.
+- `test_esperado_en_top_3` exigia el 70 % y fallaba. Mario decide bajar el minimo al 65 %. **Alternativa descartada**: retocar los titulos para volver a 17.
 - Las baterias del agente son de antes de este cambio.
 
 **Reglajes**: Mario ha comprobado los rangos en el juego.
