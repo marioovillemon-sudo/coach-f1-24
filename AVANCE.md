@@ -518,3 +518,8 @@ He leido las 24 respuestas de cada bateria a "Que error cometi en T1", "Resume l
 - Mario ha repasado las lineas 55, 66, 78, 79 y 88 y confirma las 5.
 - **Causa**: `otro` no dice que ha pasado, el RAG devuelve la seccion de un error concreto y el LLM la cuenta como un hecho. Detalle en `docs/medicion.md`, apartado 6.
 - **Mejora sin hacer**: redefinir `otro` en el RAG o separar la clase trompo (solo hay 2).
+
+## Tiempos del agente (17/12/2026)
+- `experimentos/tiempos.py`: 5 preguntas seguidas con el modelo ya cargado. Media de 3.2 s (antes, en la bateria, 3.4 s), a 60 tokens por segundo y con 6.5 de 8.0 GB de la grafica.
+- Las capturas salieron lentas (16-27 s) porque el modelo llevaba cargado desde que el juego estaba abierto. Cerrar los programas no lo arreglo; recargarlo si (`ollama stop llama3.1`).
+- `ollama ps` dice 100% GPU en los dos casos. Lo mas probable es que Windows dejara una parte en la RAM. Sin comprobar.

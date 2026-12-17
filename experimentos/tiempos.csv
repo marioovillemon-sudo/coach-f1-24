@@ -1,0 +1,6 @@
+pregunta,segundos,llamadas_llm,cargar,leer,escribir,tokens,tokens_por_s,memoria_mb
+tipica_curva,3.22,3,0.01,0.48,2.66,163,61.3,6648
+resumen_vuelta,3.39,4,0.02,0.52,2.76,170,61.5,6648
+tecnica,2.83,2,0.01,0.39,2.38,146,61.4,6648
+sin_contexto,2.46,2,0.01,0.43,1.96,117,59.7,6648
+trompo,4.0,3,0.01,0.45,3.38,209,61.8,6648

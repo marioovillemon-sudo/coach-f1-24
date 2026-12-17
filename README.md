@@ -132,6 +132,7 @@ Cerrar `grabador.py` antes: `coach_vivo.py` escucha el mismo puerto y ya graba l
 python coach_vivo.py                  # frase por curva y resumen del agente en cada vuelta
 python coach_vivo.py --sin-agente     # sin LLM, si la grafica no puede con el juego y llama3.1
 ```
+- Despues de jugar, ejecutar `ollama stop llama3.1` antes de usar el agente. Si el modelo se cargo con el juego abierto puede ir 5 veces mas lento, aunque `ollama ps` diga 100% GPU.
 - **Recomendado en pista: `--sin-agente`.** Con el agente hay pequenos tirones, porque el LLM y el juego comparten la grafica.
 - Esperar a oir "Coach preparado" antes de salir a pista. Ctrl+C termina.
 - Al acabar cada curva dice el error: "T7, frenaste tarde".
@@ -214,7 +215,7 @@ python -m unittest test_curvas                 # uno solo
 | `docs_rag/`, `rag.py` | Documentos de pilotaje y busqueda |
 | `agente.py`, `prompts/` | Agente, system prompt y ejemplos |
 | `coach_vivo.py` | Coach por voz mientras se conduce |
-| `experimentos/` | Bateria de preguntas, salidas y comparacion |
+| `experimentos/` | Bateria de preguntas, salidas, comparacion y tiempos del agente (`tiempos.py`) |
 | `test_*.py` | Tests |
 | `docs/` | Informe, documentos de decisiones y de medicion, y `capturas/` (salida de cada comando en texto y en imagen) |
 

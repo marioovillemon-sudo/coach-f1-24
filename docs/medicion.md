@@ -527,6 +527,25 @@ Lancé otra vez `python experimentos/inyeccion.py`, sin cambiar nada. Está guar
 
 **Conclusión:** en estos cuatro escenarios los datos de `curvas_peores` son correctos. El texto libre no es tan fiable. Las reglas automáticas son más optimistas que una lectura.
 
+### Tiempos del agente (17/12/2026)
+5 preguntas de la batería, seguidas, con el modelo ya cargado, few-shot, temperature 0 y seed 42. Con el juego, el navegador, Roblox, Epic, EA y Jarvis cerrados. La tabla completa está en `experimentos/tiempos_tandas.csv`.
+
+| Tanda | Media | Mínimo y máximo | Velocidad al escribir | Memoria de la gráfica |
+|---|---|---|---|---|
+| Modelo cargado desde las 11:32, con el juego abierto | 17.7 s | 12.6-19.5 s | 11-14 tokens/s | 6.3-6.4 de 8.0 GB |
+| Recargado, tanda 1 | 3.8 s | 3.1-4.8 s | 50-61 tokens/s | 6.5 de 8.0 GB |
+| **Recargado, tanda 2** | **3.2 s** | **2.5-4.0 s** | **60-62 tokens/s** | **6.5 de 8.0 GB** |
+
+**Conclusión:** el agente tarda **3-4 s**, como los 3.4 s de la batería (esas 5 preguntas dieron 3.5 s de media). Los 16-27 s de las capturas son del modelo lento.
+
+**Por qué iba lento:**
+- `ollama ps` dice **100% GPU** en las tres tandas: no hay reparto con la CPU. Pero tampoco avisa del problema.
+- No es el tiempo de carga (0.01 s por respuesta), ni lo arregló cerrar los programas: sin recargar seguía en 17.7 s. Lo arregló `ollama stop llama3.1` y volver a cargarlo, con las mismas opciones.
+- Al recargar, unos 190 MB pasaron de la memoria compartida (RAM) a la de la gráfica.
+- **Lo más probable:** el modelo se cargó con el F1 24 abierto, y Windows dejó una parte en la RAM, que es más lenta. No lo he comprobado repitiéndolo con el juego.
+
+**En la práctica:** después de jugar, ejecutar `ollama stop llama3.1` antes de usar el agente. Las respuestas de los escenarios 1, 2 y 4 son las mismas con el modelo lento y con el rápido.
+
 ### Prueba en pista de la voz (17/12/2026)
 
 | Modo | Avisos por curva | Resumen | Juego |
@@ -624,6 +643,7 @@ Los comandos se lanzan desde la carpeta del proyecto. **Ojo:** los marcados con 
 | Orden escondida, antes y después | `python experimentos/inyeccion.py` (R) | `experimentos/resultados_inyeccion/`. La repetición, copiada en `resultados_inyeccion_repeticion/` |
 | Antes y después (18 y 7 de 88) | `python experimentos/comparar.py` (R) | `experimentos/comparacion.csv` |
 | Una curva concreta | `python predecir.py 14 T4` | Solo pantalla |
+| Tiempos del agente | `python experimentos/tiempos.py` (R), y `ollama ps` mientras el modelo está cargado | `experimentos/tiempos.csv`. Las tres tandas, en `tiempos_tandas.csv` |
 | Saltos del cronómetro en pista | `python -c "import pandas as pd; d=pd.read_csv('sesiones/austria/sesion_13115115146091374498.csv'); s=d.groupby('vuelta').tiempo.diff(); print(s[s>0.1].groupby(d.vuelta).agg(['count','max']))"` | Solo pantalla |
 
 - **11 curvas contra 0 a ciegas, y los trompos en validación cruzada** (no está en ningún CSV; este comando no escribe nada):
